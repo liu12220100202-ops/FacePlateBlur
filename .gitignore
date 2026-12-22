@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.log
+build/
+dist/
+*.zip
+*_blurred.mp4
+blurred/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
