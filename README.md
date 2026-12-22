@@ -18,10 +18,13 @@
 
 ## 使用方式
 
-### A. 绿色打包版（`.exe` 压缩包）
-1. 解压 `FacePlateBlur_win64.zip`
-2. 确保系统已安装 `ffmpeg`（`winget install Gyan.FFmpeg`），或将 `ffmpeg.exe` 与 `ffprobe.exe` 放入解压目录的 `ffmpeg\` 文件夹中
-3. 双击 `FacePlateBlur.exe` 即可启动，拖入视频或文件夹即可预览与批量打码
+### A. 单文件傻瓜版（推荐）
+直接到本仓库 **Releases** 页面下载 **`FacePlateBlur.exe`**，**双击即可运行**。
+- 已内置全部 AI 模型（YuNet / SFace / YOLOv8n）与 `ffmpeg` 编码器
+- **无需安装 Python、无需解压、无需配置环境变量**，开箱即用
+- 拖入视频或文件夹 → 预览调参 → 点「开始打码」即可
+
+> 首次双击时程序会在后台解压自身运行库，约需等待 2～5 秒窗口即会出现。
 
 ### B. 源码运行
 ```bash
@@ -64,11 +67,12 @@ python blur_faces.py D:\clips_folder --plates --mosaic
 ```
 
 ## 自行打包 `.exe`
+将 Windows 静态版 `ffmpeg.exe` 放到 `bin\ffmpeg.exe`（可选；不放则运行时使用系统 `PATH` 中的 `ffmpeg`），然后执行：
 ```bash
 pip install pyinstaller
 pyinstaller --noconfirm build_package.spec
 ```
-产物位于 `dist\FacePlateBlur\`，压缩为 `.zip` 即可分发。
+产物为单个独立文件 `dist\FacePlateBlur.exe`。
 
 ## 致谢与参考
 - [varungupta31/dashcam_anonymizer](https://github.com/varungupta31/dashcam_anonymizer) — 人脸 + 车牌联动匿名化思路

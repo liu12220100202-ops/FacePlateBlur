@@ -3,6 +3,7 @@ __pycache__/
 *.log
 build/
 dist/
+bin/
 *.zip
 *_blurred.mp4
 blurred/

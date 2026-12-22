@@ -66,7 +66,7 @@ def get_plate_model_path() -> Path:
 def get_bin(name: str) -> str:
     exe = f"{name}.exe" if sys.platform == "win32" else name
     for root in _search_roots():
-        for rel in (f"ffmpeg/{exe}", exe):
+        for rel in (f"bin/{exe}", f"ffmpeg/{exe}", exe):
             cand = root / rel
             if cand.exists():
                 return str(cand)
@@ -345,10 +345,10 @@ def filter_plates(
 
 def has_audio(path: Path) -> bool:
     p = subprocess.run(
-        [get_bin("ffprobe"), "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=index", "-of", "csv=p=0", str(path)],
-        capture_output=True, text=True, creationflags=_NO_WINDOW
+        [get_bin("ffmpeg"), "-hide_banner", "-i", str(path)],
+        capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=_NO_WINDOW
     )
-    return bool(p.stdout.strip())
+    return "Audio:" in (p.stderr or "")
 
 
 def _update_keep_tracks(tracks: list[list], keep_boxes: list[tuple[float, float, float, float]], keep_hold: int) -> list[list]:

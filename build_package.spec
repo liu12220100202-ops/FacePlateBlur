@@ -10,6 +10,11 @@ datas = [
     (str(ROOT / "assets" / "check.svg"), "assets"),
 ]
 
+# Bundle compact static ffmpeg.exe if present so the single .exe works zero-setup.
+ffmpeg_exe = ROOT / "bin" / "ffmpeg.exe"
+if ffmpeg_exe.exists():
+    datas.append((str(ffmpeg_exe), "bin"))
+
 excludes = [
     "torch",
     "torchvision",
@@ -47,25 +52,20 @@ a = Analysis(
 
 pyz = PYZ(a.pure)
 
+# True single-file standalone executable (no _internal folder, no separate ffmpeg install).
 exe = EXE(
     pyz,
     a.scripts,
+    a.binaries,
+    a.datas,
     [],
-    exclude_binaries=True,
     name="FacePlateBlur",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
     upx=False,
+    upx_exclude=[],
+    runtime_tmpdir=None,
     console=False,
     disable_windowed_traceback=False,
-)
-
-coll = COLLECT(
-    exe,
-    a.binaries,
-    a.datas,
-    strip=False,
-    upx=False,
-    name="FacePlateBlur",
 )
